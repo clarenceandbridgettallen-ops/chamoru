@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - index.html
+      - orthography-explorer.js
+      - scripts/word_context_synth_lab.js
+      - scripts/test_word_context_synth_lab.js
+      - scripts/test_orthography_explorer.js
       - voice-studio.js
       - curriculum/drafts/orthography_foundations_v1.json
       - scripts/test_orthography_draft.mjs
@@ -14,6 +18,10 @@ on:
   pull_request:
     paths:
       - index.html
+      - orthography-explorer.js
+      - scripts/word_context_synth_lab.js
+      - scripts/test_word_context_synth_lab.js
+      - scripts/test_orthography_explorer.js
       - voice-studio.js
       - curriculum/drafts/orthography_foundations_v1.json
       - scripts/test_orthography_draft.mjs
@@ -34,3 +42,4 @@ jobs:
           node-version: '22'
       - run: node --test scripts/test_phoneme_audio.js scripts/test_voice_studio.js scripts/test_family_words.js scripts/test_media_library.js
       - run: node scripts/test_orthography_draft.mjs
+      - run: node --test scripts/test_word_context_synth_lab.js scripts/test_orthography_explorer.js
