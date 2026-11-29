@@ -46,7 +46,8 @@
     render()
   }
   function render(){
-    if(!global.APP)return;
+    const mount=document.getElementById('app');
+    if(!mount)return;
     global.screen='orthography-explorer';
     const u=UNITS[index],correctCount=UNITS.reduce((n,u,i)=>n+Number(answers[i]===u.answer),0);
     let body='';
@@ -67,7 +68,7 @@
       :'<button class="secondary" onclick="CHOrthography.back()">← Back</button>'+
         (phase==='quiz'&&!checked?'<button class="primary" '+(selected===null?'disabled':'')+' onclick="CHOrthography.check()">Check my answer →</button>':
           '<button class="primary" onclick="CHOrthography.next()">NEXT: '+(phase==='learn'?'Independent check':index===UNITS.length-1?'Results':'Next topic')+' →</button>');
-    global.APP.innerHTML=(typeof global.guideNav==='function'?global.guideNav('practice'):'')+
+    mount.innerHTML=(typeof global.guideNav==='function'?global.guideNav('practice'):'')+
       '<section class="panel"><div class="sectionLabel">ORTHOGRAPHY EXPLORER · WRITTEN PRACTICE · NOT GRADED</div><h2>'+escape(phase==='summary'?'What you learned':u.title)+'</h2>'+
       '<p class="small muted">Topic '+(index+1)+' of '+UNITS.length+' · '+escape(u.tag)+'. This is based on the Kumisión’s Guåhan orthography reference, not a spoken-language lesson.</p>'+
       '<div class="guide-track"><div class="guide-track-fill" style="width:'+Math.round((phase==='summary'?1:(index+(phase==='quiz'?.8:.15))/UNITS.length)*100)+'%"></div></div>'+
